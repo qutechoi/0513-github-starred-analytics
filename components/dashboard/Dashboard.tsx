@@ -24,6 +24,29 @@ type ApiResponse = {
   cached: boolean;
 };
 
+const famousGitHubUsers = [
+  { name: 'Linus Torvalds', username: 'torvalds' },
+  { name: 'Guido van Rossum', username: 'gvanrossum' },
+  { name: 'Evan You', username: 'yyx990803' },
+  { name: 'Dan Abramov', username: 'gaearon' },
+  { name: 'Ryan Dahl', username: 'ry' },
+  { name: 'Sindre Sorhus', username: 'sindresorhus' },
+  { name: 'Addy Osmani', username: 'addyosmani' },
+  { name: 'Kent C. Dodds', username: 'kentcdodds' },
+  { name: 'Paul Irish', username: 'paulirish' },
+  { name: 'TJ Holowaychuk', username: 'tj' },
+  { name: 'Jake Archibald', username: 'jakearchibald' },
+  { name: 'Wes Bos', username: 'wesbos' },
+  { name: 'Sarah Drasner', username: 'sdras' },
+  { name: 'Una Kravets', username: 'una' },
+  { name: 'Maggie Appleton', username: 'maggieappleton' },
+  { name: 'Tom Preston-Werner', username: 'mojombo' },
+  { name: 'Chris Wanstrath', username: 'defunkt' },
+  { name: 'John Resig', username: 'jeresig' },
+  { name: 'DHH', username: 'dhh' },
+  { name: 'Vercel', username: 'vercel' },
+];
+
 export function Dashboard() {
   const [username, setUsername] = useState('torvalds');
   const [token, setToken] = useState('');
@@ -86,6 +109,23 @@ export function Dashboard() {
                 분석
               </button>
             </div>
+            <label className="mt-4 block text-sm font-medium text-slate-200" htmlFor="famous-users">Famous GitHub users</label>
+            <select
+              id="famous-users"
+              value={famousGitHubUsers.some((user) => user.username === username) ? username : ''}
+              onChange={(event) => {
+                if (event.target.value) setUsername(event.target.value);
+              }}
+              className="mt-2 w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-white outline-none ring-sky-400 transition focus:ring-2"
+            >
+              <option value="">직접 입력 또는 유명 사용자 선택</option>
+              {famousGitHubUsers.map((user) => (
+                <option key={user.username} value={user.username}>
+                  {user.name} — {user.username}
+                </option>
+              ))}
+            </select>
+            <p className="mt-2 text-xs text-slate-400">선택하면 username 입력칸에 자동으로 채워지고, 직접 수정도 가능합니다.</p>
             <label className="mt-4 block text-sm font-medium text-slate-200" htmlFor="token">Token optional</label>
             <input
               id="token"
